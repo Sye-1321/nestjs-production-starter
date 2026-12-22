@@ -26,7 +26,10 @@ RUN npm ci --omit=dev --omit=peer --ignore-scripts \
 
 FROM ${NODE_IMAGE} AS runtime
 
+# Apply Debian security fixes released after the base digest was published so
+# the fixable-vulnerability gate does not depend on the next base image bump.
 RUN apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes --no-install-recommends \
   && apt-get install --yes --no-install-recommends dumb-init=1.2.5-2 \
   && rm -rf /var/lib/apt/lists/* \
   && rm -rf /usr/local/lib/node_modules/npm \

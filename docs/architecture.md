@@ -120,7 +120,9 @@ duration plus process/runtime metrics supplied by `prom-client`.
 ## Deployment boundary
 
 The final image is a reproducible multi-stage Node 24 Debian-slim image pinned
-to a patch version and digest. It contains compiled output, production
+to a patch version and digest. The runtime stage applies pending Debian security
+updates at build time, so fixed OS vulnerabilities do not wait for the next
+base-image bump. It contains compiled output, production
 dependencies, Node, and `dumb-init`; it excludes source, tests, package-manager
 tooling, development dependencies, source maps, Git data, and environment files.
 It runs as the image's non-root `node` user.

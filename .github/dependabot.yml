@@ -58,6 +58,11 @@ updates:
           - testcontainers
           - typescript
     ignore:
+      # Major upgrades change coupled framework surfaces (for example every
+      # @nestjs/* package at once) and are planned as deliberate migrations.
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-major
       # The type surface must track the supported Node 24 runtime.
       - dependency-name: '@types/node'
         versions:

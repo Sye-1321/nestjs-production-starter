@@ -238,7 +238,8 @@ docker run --rm --env-file .env -p 3000:3000 \
 Run `prisma migrate deploy` from a separately controlled checkout or migration
 job before rollout. The runtime image:
 
-- uses a digest-pinned Node 24 Debian-slim base;
+- uses a digest-pinned Node 24 Debian-slim base and applies pending Debian
+  security updates at build time;
 - runs as the non-root `node` user;
 - uses `dumb-init` as PID 1;
 - contains runtime dependencies and compiled output only; and

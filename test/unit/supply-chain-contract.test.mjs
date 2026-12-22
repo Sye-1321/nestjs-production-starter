@@ -22,6 +22,7 @@ test('final image source pins the approved runtime and preserves the runtime-onl
     /^FROM \$\{NODE_IMAGE\} AS production-dependencies$/mu,
   );
   assert.match(dockerfile, /^FROM \$\{NODE_IMAGE\} AS runtime$/mu);
+  assert.match(dockerfile, /apt-get upgrade --yes --no-install-recommends/u);
   assert.match(dockerfile, /dumb-init=1\.2\.5-2/u);
   assert.match(dockerfile, /^USER node$/mu);
   assert.match(dockerfile, /^ENTRYPOINT \["\/usr\/bin\/dumb-init", "--"\]$/mu);
@@ -180,6 +181,10 @@ test('dependency automation keeps compatibility-sensitive updates explicit', asy
     );
   }
 
+  assert.match(
+    npmUpdates,
+    /dependency-name: '\*'\s+update-types:\s+- version-update:semver-major/u,
+  );
   assert.match(
     npmUpdates,
     /dependency-name: '@types\/node'\s+versions:\s+- '>=25'/u,
